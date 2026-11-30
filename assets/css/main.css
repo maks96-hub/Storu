@@ -225,7 +225,7 @@ body.is-ready .split-in { opacity: 1; transform: none; }
 
 /* ---------- 3D studio ---------- */
 .studio { background: radial-gradient(120% 90% at 70% 40%, #2A251D 0%, var(--night-2) 55%, var(--night) 100%); padding: clamp(96px, 10vw, 160px) 0; overflow: hidden; }
-.studio__grid { display: grid; gap: 40px; }
+.studio__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .studio__lead { color: rgba(238, 232, 221, .75); margin: 28px 0 36px; max-width: 42ch; font-size: 17px; }
 .studio__label { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin-bottom: 16px; }
 .studio__label b { color: var(--ivory); font-weight: 500; }
@@ -238,7 +238,7 @@ body.is-ready .split-in { opacity: 1; transform: none; }
 .specs dd { margin-top: 4px; font-size: 15px; }
 .studio__buy { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .studio__price { font: 400 36px/1 var(--serif); }
-.studio__stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; aspect-ratio: 1 / .85; min-height: 340px; touch-action: none; border: 1px solid var(--line); background: radial-gradient(60% 50% at 50% 60%, rgba(195,163,107,.10), transparent 70%); }
+.studio__stage { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; position: relative; width: 100%; aspect-ratio: 1 / 1.05; touch-action: none; border: 1px solid var(--line); background: radial-gradient(60% 50% at 50% 60%, rgba(195,163,107,.10), transparent 70%); }
 .studio__stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; outline: none; }
 .stage__loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; color: var(--mute); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; transition: opacity .6s; }
 .stage__loading i { display: block; width: 180px; height: 1px; background: var(--line); position: relative; overflow: hidden; }

@@ -1,14 +1,14 @@
 /* STORU Maison — 3D studio (bundled with esbuild, loaded on demand). */
 import {
   WebGLRenderer, Scene, PMREMGenerator, PerspectiveCamera, Vector3, DirectionalLight, HemisphereLight,
-  Mesh, CircleGeometry, ShadowMaterial, Box3, sRGBEncoding, ACESFilmicToneMapping, PCFSoftShadowMap, TOUCH
+  Mesh, CircleGeometry, ShadowMaterial, Box3, TextureLoader, sRGBEncoding, ACESFilmicToneMapping, PCFSoftShadowMap, TOUCH
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const THREE = { WebGLRenderer, Scene, PMREMGenerator, PerspectiveCamera, Vector3, DirectionalLight, HemisphereLight,
-  Mesh, CircleGeometry, ShadowMaterial, Box3, sRGBEncoding, ACESFilmicToneMapping, PCFSoftShadowMap, TOUCH,
+  Mesh, CircleGeometry, ShadowMaterial, Box3, TextureLoader, sRGBEncoding, ACESFilmicToneMapping, PCFSoftShadowMap, TOUCH,
   GLTFLoader, OrbitControls, RoomEnvironment };
 
 window.StoruStudio = function ({ $, $$, reduce, stage, canvas, model }) {
@@ -63,7 +63,16 @@ window.StoruStudio = function ({ $, $$, reduce, stage, canvas, model }) {
 
     let variantMeshes = [], parser = null, variantNames = [];
     const loading = $('#stageLoading');
-    new THREE.GLTFLoader().load(model, gltf => {
+    // Load textures through plain <img> elements (works under strict page security
+    // policies where fetch()/blob: URLs for images may be blocked).
+    const gltfLoader = new THREE.GLTFLoader();
+    gltfLoader.register(p => {
+      p.textureLoader = new THREE.TextureLoader(p.options.manager);
+      p.textureLoader.setCrossOrigin(p.options.crossOrigin);
+      return { name: 'storu_img_textures' };
+    });
+    const fail = err => { console.error(err); $('#stageLoading span').textContent = 'Could not load the 3D model'; };
+    const onLoad = gltf => {
       const model = gltf.scene;
       parser = gltf.parser;
       const ext = parser.json.extensions && parser.json.extensions.KHR_materials_variants;
@@ -84,8 +93,18 @@ window.StoruStudio = function ({ $, $$, reduce, stage, canvas, model }) {
       setVariant($('#swatches [aria-checked="true"]').dataset.variant);
       loading.classList.add('done');
       setTimeout(() => hint.classList.add('gone'), 7000);
-    }, xhr => { if (xhr.total) loading.style.setProperty('--p', (xhr.loaded / xhr.total * 100) + '%'); },
-    () => { $('#stageLoading span').textContent = 'Could not load the 3D model'; });
+    };
+    const base = model.slice(0, model.lastIndexOf('/') + 1);
+    if (window.STORU_SOFA_B64) {
+      // Geometry embedded in this script: no network request needed.
+      try {
+        const bin = atob(window.STORU_SOFA_B64), buf = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+        gltfLoader.parse(buf.buffer, base, onLoad, fail);
+      } catch (e) { fail(e); }
+    } else {
+      gltfLoader.load(model, onLoad, xhr => { if (xhr.total) loading.style.setProperty('--p', (xhr.loaded / xhr.total * 100) + '%'); }, fail);
+    }
 
     function setVariant(name) {
       const idx = variantNames.indexOf(name);
