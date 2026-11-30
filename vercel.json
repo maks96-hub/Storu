@@ -1,0 +1,5 @@
+{
+  "installCommand": "echo skip install",
+  "buildCommand": "echo site is prebuilt in dist",
+  "outputDirectory": "dist"
+}
