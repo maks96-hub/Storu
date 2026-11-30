@@ -38,7 +38,10 @@
       desc: '', size: '218 × 92 × 84 cm', mat: 'Velvet, brass', lead: '8–10 weeks' }
   ];
   const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
-  const IMG = n => `assets/img/${n}.jpg`;
+  const IMG = n => `assets/img/${n}.webp`;
+  const SMALL = new Set(['sofa1', 'sofa3', 'chair2', 'sofa2', 'dtable3', 'diningchair5', 'bed3', 'nstand6', 'sideboard1', 'sideboard6', 'sofa5']);
+  const W = { sofa1: 900 };
+  const SRCSET = n => SMALL.has(n) ? `assets/img/${n}-s.webp 560w, assets/img/${n}.webp ${W[n] || 736}w` : '';
 
   /* ---------------- Preloader ---------------- */
   const loader = $('#loader'), bar = $('#loaderBar'), cnt = $('#loaderCount');
@@ -46,13 +49,13 @@
   let shown = 0, target = 0, start = performance.now();
   const heroReady = new Promise(res => heroImg.complete ? res() : (heroImg.onload = heroImg.onerror = res));
   (function tick() {
-    const t = (performance.now() - start) / 1700;
+    const t = (performance.now() - start) / 1100;
     target = Math.max(target, Math.min(t, .9) * 100);
     shown = lerp(shown, target, .12);
     bar.style.width = shown + '%'; cnt.textContent = Math.round(shown);
     if (shown < 99.5) requestAnimationFrame(tick);
   })();
-  Promise.all([heroReady, new Promise(r => setTimeout(r, reduce ? 200 : 1700))]).then(() => {
+  Promise.all([heroReady, new Promise(r => setTimeout(r, reduce ? 150 : 1100))]).then(() => {
     target = 100;
     setTimeout(() => {
       loader.classList.add('is-done');
@@ -66,8 +69,11 @@
   if (fine && !reduce) {
     const c = $('#cursor'), d = $('#cursorDot'), lab = $('#cursorLabel');
     let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; d.style.transform = `translate(${mx}px,${my}px)`; }, { passive: true });
-    (function loop() { cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18); c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+    addEventListener('mousemove', () => document.body.classList.add('has-mouse'), { once: true });
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; d.style.transform = `translate3d(${mx}px,${my}px,0)`; }, { passive: true });
+    let raf = 0;
+    const loop = () => { cx = lerp(cx, mx, .18); cy = lerp(cy, my, .18); c.style.transform = `translate3d(${cx}px,${cy}px,0)`; raf = (Math.abs(cx - mx) + Math.abs(cy - my) > .3) ? requestAnimationFrame(loop) : 0; };
+    addEventListener('mousemove', () => { if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
     document.addEventListener('mouseover', e => {
       const l = e.target.closest('[data-cursor]');
       if (l) { lab.textContent = l.dataset.cursor; c.classList.add('is-label'); c.classList.remove('is-link'); return; }
@@ -124,33 +130,41 @@
 
   /* ---------------- Scroll loop ---------------- */
   const heroMedia = $('.hero__media');
-  const pars = $$('.parallax img');
+  const pars = new Set();
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pars.add(e.target); else pars.delete(e.target); }), { rootMargin: '10% 0px' });
+  $$('.parallax img').forEach(img => pio.observe(img));
+  let statementOn = false;
+  new IntersectionObserver(es => { statementOn = es[0].isIntersecting; }, { rootMargin: '20% 0px' }).observe($('#statement'));
+  let hsOn = false;
+  new IntersectionObserver(es => { hsOn = es[0].isIntersecting; }).observe($('#collections'));
   function onScroll() {
     const y = scrollY, vh = innerHeight;
     header.classList.toggle('is-solid', y > 40);
     header.classList.toggle('is-hidden', y > lastY && y > 400 && !menu.classList.contains('is-open'));
     lastY = y;
     if (!reduce) {
-      if (y < vh * 1.2) heroMedia.style.transform = `translateY(${y * .35}px)`;
+      if (y < vh * 1.2) heroMedia.style.transform = `translate3d(0,${y * .35}px,0)`;
       pars.forEach(img => {
         const r = img.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
         const p = (r.top + r.height / 2 - vh / 2) / vh;
         img.style.setProperty('--py', (-8 - p * 10) + '%');
       });
+      if (statementOn) {
       const sr = statement.getBoundingClientRect();
       const sp = clamp((vh * .85 - sr.top) / (sr.height + vh * .35));
       const n = Math.floor(sp * words.length * 1.05);
       words.forEach((w, i) => w.classList.toggle('on', i < n));
+      }
     }
-    if (hs.classList.contains('is-pinned')) {
+    if (hsOn && hs.classList.contains('is-pinned')) {
       const r = hs.getBoundingClientRect(), dist = +hs.dataset.dist;
       const p = clamp(-r.top / (r.height - vh));
       track.style.transform = `translate3d(${-p * dist}px,0,0)`;
       hProg.style.width = p * 100 + '%';
     }
   }
-  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; onScroll(); }); } }, { passive: true });
   addEventListener('resize', () => { setupH(); onScroll(); });
   addEventListener('load', () => { setupH(); onScroll(); });
   setupH(); onScroll();
@@ -163,7 +177,7 @@
     grid.innerHTML = list.map(p => `
       <article class="prod" data-id="${p.id}">
         <div class="prod__img" data-cursor="View">
-          <img src="${IMG(p.img)}" alt="${p.name}, ${p.note}" loading="lazy">
+          <img src="${IMG(p.img)}" srcset="${SRCSET(p.img)}" sizes="(min-width: 1000px) 30vw, 50vw" alt="${p.name}, ${p.note}" loading="lazy" decoding="async" width="736" height="920">
           ${p.tag ? `<span class="prod__tag">${p.tag}</span>` : ''}
           <button class="prod__add" data-add>Add to Bag</button>
         </div>
@@ -222,7 +236,7 @@
     const total = bag.reduce((s, i) => s + byId[i.id].price * i.qty, 0);
     $('#bagList').innerHTML = bag.length ? bag.map((i, k) => {
       const p = byId[i.id];
-      return `<li class="bitem" data-k="${k}"><img src="${IMG(p.img)}" alt="">
+      return `<li class="bitem" data-k="${k}"><img src="assets/img/${SMALL.has(p.img) ? p.img + '-s' : p.img}.webp" alt="" width="88" height="110" decoding="async">
         <div><h4>${p.name}</h4><small>${i.note}</small><div class="qty"><button data-q="-1" aria-label="Decrease">−</button><span>${i.qty}</span><button data-q="1" aria-label="Increase">+</button></div></div>
         <div><span class="bitem__price">${money(p.price * i.qty)}</span><button class="bitem__rm" data-rm>Remove</button></div></li>`;
     }).join('') : `<li class="empty"><p>Your bag is empty</p><a href="#shop" class="btn btn--dark" data-filter="all"><span>Discover the collection</span></a></li>`;
@@ -272,11 +286,13 @@
   if (fine) {
     let gx = 0, gy = 0, tx = 0, ty = 0, on = false;
     $$('#glist li').forEach(li => {
-      li.addEventListener('mouseenter', () => { gfi.src = li.dataset.img; gf.classList.add('on'); on = true; });
+      li.addEventListener('mouseenter', () => { gfi.src = li.dataset.img; gf.classList.add('on'); on = true; if (!graf) graf = requestAnimationFrame(loop); });
       li.addEventListener('mouseleave', () => { gf.classList.remove('on'); on = false; });
     });
     addEventListener('mousemove', e => { tx = e.clientX - 150; ty = e.clientY - 190; }, { passive: true });
-    (function loop() { if (on || gf.classList.contains('on')) { gx = lerp(gx, tx, .12); gy = lerp(gy, ty, .12); gf.style.left = gx + 'px'; gf.style.top = gy + 'px'; gf.style.rotate = ((tx - gx) * .03) + 'deg'; } requestAnimationFrame(loop); })();
+    let graf = 0;
+    function loop() { gx = lerp(gx, tx, .12); gy = lerp(gy, ty, .12); gf.style.transform = `translate3d(${gx}px,${gy}px,0) rotate(${(tx - gx) * .03}deg)`; graf = (on && Math.abs(gx - tx) + Math.abs(gy - ty) > .3) ? requestAnimationFrame(loop) : 0; }
+    addEventListener('mousemove', () => { if (on && !graf) graf = requestAnimationFrame(loop); }, { passive: true });
   }
   $$('#glist li').forEach(li => li.addEventListener('click', () => toast(`${$('.glist__city', li).textContent} gallery: ${$('.glist__addr', li).textContent}. Appointments recommended.`)));
 
@@ -298,120 +314,18 @@
   });
   $('#swatchBtn').addEventListener('click', () => toast('Swatch box reserved. Our concierge will confirm your selection by email.'));
 
-  /* ---------------- 3D Studio ---------------- */
+  /* ---------------- 3D Studio (lazy) ---------------- */
   const stage = $('#stage'), canvas = $('#sofaCanvas');
   let started = false;
-  const sio = new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; initStudio(); } }, { rootMargin: '400px' });
+  function loadStudio() {
+    if (started) return; started = true;
+    const s = document.createElement('script');
+    s.src = 'assets/js/studio.js'; s.async = true;
+    s.onload = () => window.StoruStudio({ $, $$, reduce, stage, canvas, model: 'assets/models/sofa.glb' });
+    s.onerror = () => { $('#stageLoading span').textContent = '3D viewer unavailable'; };
+    document.head.append(s);
+  }
+  const sio = new IntersectionObserver(es => { if (es[0].isIntersecting) { sio.disconnect(); loadStudio(); } }, { rootMargin: '900px 0px' });
   sio.observe(stage);
   $('#studioAdd').addEventListener('click', () => addToBag('velluto', 'Como velvet · ' + $('#variantName').textContent));
-
-  function initStudio() {
-    if (!window.THREE || !THREE.GLTFLoader) { $('#stageLoading span').textContent = '3D viewer unavailable'; return; }
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 100);
-    const HOME = new THREE.Vector3(2.1, 1.0, 2.75);
-    camera.position.set(6, 3.2, 7);
-
-    const key = new THREE.DirectionalLight(0xfff1dc, 2.2);
-    key.position.set(3, 5, 3); key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -0.0005;
-    Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: .5, far: 15 });
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc3a36b, 1.2); rim.position.set(-4, 2, -3); scene.add(rim);
-    scene.add(new THREE.HemisphereLight(0xfff4e6, 0x1a1712, .35));
-
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(4, 64), new THREE.ShadowMaterial({ opacity: .32 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-
-    const controls = new THREE.OrbitControls(camera, canvas);
-    controls.enableDamping = true; controls.dampingFactor = .06;
-    controls.enablePan = false; controls.minDistance = 2.2; controls.maxDistance = 7;
-    controls.minPolarAngle = .35; controls.maxPolarAngle = Math.PI / 2.08;
-    controls.autoRotate = !reduce; controls.autoRotateSpeed = 1.1;
-    controls.target.set(0, .42, 0);
-    controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
-
-    let fly = reduce ? 1 : 0;
-    const startPos = camera.position.clone();
-    const hint = $('#stageHint');
-    controls.addEventListener('start', () => { hint.classList.add('gone'); fly = 1; });
-
-    const autoBtn = $('#autoBtn');
-    autoBtn.addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; autoBtn.setAttribute('aria-pressed', controls.autoRotate); });
-    $('#resetBtn').addEventListener('click', () => { startPos.copy(camera.position); fly = 0; });
-
-    let variantMeshes = [], parser = null, variantNames = [];
-    const loading = $('#stageLoading');
-    new THREE.GLTFLoader().load('assets/models/sofa.glb', gltf => {
-      const model = gltf.scene;
-      parser = gltf.parser;
-      const ext = parser.json.extensions && parser.json.extensions.KHR_materials_variants;
-      variantNames = ext ? ext.variants.map(v => v.name) : [];
-      model.traverse(o => {
-        if (!o.isMesh) return;
-        o.castShadow = true; o.receiveShadow = true;
-        const ve = o.userData.gltfExtensions && o.userData.gltfExtensions.KHR_materials_variants;
-        if (ve) variantMeshes.push({ mesh: o, mappings: ve.mappings });
-      });
-      model.traverse(o => { if (o.isLight) o.intensity *= .6; });
-      const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
-      const s = 2.2 / Math.max(size.x, size.z);
-      model.scale.setScalar(s);
-      model.position.set(-center.x * s, -box.min.y * s, -center.z * s);
-      scene.add(model);
-      controls.target.set(0, size.y * s * .45, 0);
-      setVariant($('#swatches [aria-checked="true"]').dataset.variant);
-      loading.classList.add('done');
-      setTimeout(() => hint.classList.add('gone'), 7000);
-    }, xhr => { if (xhr.total) loading.style.setProperty('--p', (xhr.loaded / xhr.total * 100) + '%'); },
-    () => { $('#stageLoading span').textContent = 'Could not load the 3D model'; });
-
-    function setVariant(name) {
-      const idx = variantNames.indexOf(name);
-      if (idx < 0 || !parser) return;
-      variantMeshes.forEach(({ mesh, mappings }) => {
-        const m = mappings.find(mp => mp.variants.includes(idx));
-        if (m) parser.getDependency('material', m.material).then(mat => { mesh.material = mat; mat.needsUpdate = true; });
-      });
-    }
-    $('#swatches').addEventListener('click', e => {
-      const b = e.target.closest('[data-variant]'); if (!b) return;
-      $$('#swatches button').forEach(x => x.setAttribute('aria-checked', x === b));
-      $('#variantName').textContent = b.dataset.variant;
-      setVariant(b.dataset.variant);
-      stage.animate?.([{ filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }], { duration: 600, easing: 'ease-out' });
-    });
-
-    function resize() {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      renderer.setSize(w, h, false); camera.aspect = w / h;
-      camera.fov = w / h < 1 ? 42 : 32; camera.updateProjectionMatrix();
-    }
-    new ResizeObserver(resize).observe(stage); resize();
-
-    let visible = true;
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
-    (function render() {
-      requestAnimationFrame(render);
-      if (!visible) return;
-      if (fly < 1) {
-        fly = Math.min(1, fly + .012);
-        const e = 1 - Math.pow(1 - fly, 3);
-        camera.position.lerpVectors(startPos, HOME, e);
-      }
-      controls.update();
-      renderer.render(scene, camera);
-    })();
-  }
 })();

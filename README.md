@@ -23,3 +23,11 @@ HTML, CSS, vanilla JS, three.js r147 (vendored). No build step.
 ## Credits
 - 3D model “Glam Velvet Sofa” by Wayfair — CC BY 4.0, from the Khronos glTF Sample Assets.
 - Photography from open stock/demo sources, used for a non-commercial portfolio concept.
+
+## Performance
+`npm install && npm run build` bundles the 3D viewer and writes a minified site to `dist/` (deploy that folder).
+- Photos are WebP in two sizes with `srcset`, plus a portrait hero crop for phones
+- three.js is tree-shaken into `assets/js/studio.js` and loaded only when the 3D section approaches
+- 3D model textures re-encoded (`scripts/compress_glb.py`): 3.1 MB → 0.24 MB
+- Scroll work is throttled to one frame and limited to on-screen elements; the 3D canvas renders only when something moves
+- Full page weight: ~9.4 MB → ~1.7 MB (desktop)
