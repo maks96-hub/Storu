@@ -1,31 +1,25 @@
-# STORU — сайт мебельного бренда
+# STORU Maison — luxury furniture website (portfolio concept)
 
-Демонстрационный проект для портфолио: сайт крупного мебельного ритейлера с собственным производством.
-Бренд, товары, цены и адреса вымышлены.
+Concept website for a premium furniture house, inspired by the editorial style of brands like RH, Minotti and Poliform.
+The brand, products, prices and addresses are fictional.
 
-**Открыть:** просто откройте `index.html` в браузере. Сборка и сервер не нужны.
+**Run locally:** `python3 -m http.server` in this folder, then open http://localhost:8000
+(a local server is needed for the 3D model to load).
 
-## Что внутри
-- Первый экран с интерактивным интерьером: нажмите на точку, и откроется карточка товара.
-- Подборки по комнатам и каталог из 18 товаров: фильтр по категориям, сортировка, «Показать ещё».
-- Выбор цвета прямо в карточке: иллюстрация перекрашивается.
-- Карточка товара во всплывающем окне: характеристики, цвета, рассрочка.
-- Корзина в боковой панели: количество, итог, прогресс до бесплатной доставки. Сохраняется после перезагрузки.
-- Избранное, поиск по каталогу (клавиша `/`).
-- Блоки «Коллекция», «Как мы работаем», «Материалы», «Для бизнеса» (B2B-форма), «Шоурумы» по городам, FAQ, подписка.
-- Формы с проверкой полей и маской телефона.
-- Адаптивная вёрстка (от 360px), доступность с клавиатуры, учёт `prefers-reduced-motion`.
+## Highlights
+- Preloader, line-mask headline reveal, Ken Burns hero with parallax
+- Custom cursor with contextual labels, magnetic buttons
+- Word-by-word scroll reveal, clip-path image reveals with inner parallax, animated counters
+- Pinned horizontal-scroll collections (desktop) / swipe carousel (mobile)
+- **3D Studio:** a real velvet sofa (glTF, PBR + sheen) you can rotate with a finger or mouse,
+  pinch to zoom, and switch between five velvet colours live (KHR_materials_variants)
+- Filterable product grid, quick view, persistent shopping bag
+- Galleries list with a cursor-following image preview
+- Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 
-## Стек
-HTML, CSS, чистый JavaScript. Вся мебель нарисована в SVG кодом (`assets/js/art.js`),
-поэтому картинки не ломаются и весят несколько килобайт.
-Шрифты: Cormorant (заголовки) и Manrope (текст), Google Fonts.
+## Stack
+HTML, CSS, vanilla JS, three.js r147 (vendored). No build step.
 
-## Структура
-```
-index.html
-assets/css/style.css   — стили и дизайн-токены
-assets/js/art.js       — генератор SVG-иллюстраций мебели
-assets/js/data.js      — каталог, категории, шоурумы
-assets/js/app.js       — логика: каталог, корзина, модальные окна, формы
-```
+## Credits
+- 3D model “Glam Velvet Sofa” by Wayfair — CC BY 4.0, from the Khronos glTF Sample Assets.
+- Photography from open stock/demo sources, used for a non-commercial portfolio concept.

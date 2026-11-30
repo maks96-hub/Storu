@@ -1,389 +1,346 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STORU — мебель для дома и бизнеса</title>
-  <meta name="description" content="STORU — мебель собственного производства: диваны, кресла, столы, кровати и свет. Доставка по России, бесплатный дизайн-проект, шоурумы в 12 городах.">
-  <meta name="theme-color" content="#F3EEE6">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232F3A33'/%3E%3Cpath d='M8 20h16v4H8zM10 12h12v8H10z' fill='%23F3EEE6'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STORU Maison — Luxury Furniture</title>
+  <meta name="description" content="STORU Maison: hand-finished luxury furniture in Italian velvet, full-grain leather and solid walnut. Complimentary interior design and white-glove delivery.">
+  <meta name="theme-color" content="#0D0C0A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D0C0A'/%3E%3Ctext x='16' y='23' font-family='serif' font-size='20' text-anchor='middle' fill='%23C3A36B'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.jpg">
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body>
-  <a class="skip" href="#main">Перейти к содержимому</a>
+<body class="is-loading">
 
-  <div class="topbar">
-    <div class="container topbar__in">
-      <p class="topbar__msg"><span>Бесплатная доставка от 50 000 ₽</span><span class="dot" aria-hidden="true"></span><span>Рассрочка 0% на 12 месяцев</span><span class="dot hide-sm" aria-hidden="true"></span><span class="hide-sm">Гарантия 5 лет</span></p>
-      <div class="topbar__links hide-sm">
-        <a href="#showrooms">Шоурумы</a>
-        <a href="#delivery">Доставка и оплата</a>
-        <a href="tel:+78005553535" class="topbar__tel">8 800 555-35-35</a>
-      </div>
-    </div>
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__brand"><span>S</span><span>T</span><span>O</span><span>R</span><span>U</span></div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__count" id="loaderCount">0</div>
   </div>
 
+  <!-- Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
   <header class="header" id="header">
-    <div class="container header__in">
-      <button class="icon-btn burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav">
-        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
-      </button>
-      <a href="#" class="logo" aria-label="STORU — на главную">STORU<span>мебель</span></a>
-      <nav class="nav" aria-label="Основное меню">
-        <a href="#catalog">Каталог</a>
-        <a href="#rooms">Интерьеры</a>
-        <a href="#collection">Коллекции</a>
-        <a href="#design">Дизайн-проект</a>
-        <a href="#business">Для бизнеса</a>
-        <a href="#showrooms">Шоурумы</a>
+    <div class="header__in">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav nav--left" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#studio">3D Studio</a>
+        <a href="#shop">Shop</a>
       </nav>
-      <div class="header__actions">
-        <button class="icon-btn" id="searchBtn" aria-label="Поиск">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </button>
-        <button class="icon-btn hide-sm" id="favBtn" aria-label="Избранное">
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-          <span class="badge-count" id="favCount" hidden>0</span>
-        </button>
-        <button class="icon-btn" id="cartBtn" aria-label="Корзина">
-          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="badge-count" id="cartCount" hidden>0</span>
-        </button>
-      </div>
-    </div>
-    <div class="search" id="search" hidden>
-      <div class="container">
-        <label class="search__field">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="searchInput" placeholder="Диван, кресло, дуб, букле…" autocomplete="off" aria-label="Поиск по каталогу">
-          <kbd>Esc</kbd>
-        </label>
-        <div class="search__results" id="searchResults"></div>
-      </div>
+      <a href="#top" class="logo" aria-label="STORU Maison home">STORU<small>Maison · Est. 1994</small></a>
+      <nav class="nav nav--right" aria-label="Secondary">
+        <a href="#design">Design Services</a>
+        <a href="#galleries">Galleries</a>
+        <button class="bag-btn" id="bagBtn" aria-label="Shopping bag">Bag <span id="bagCount">0</span></button>
+      </nav>
+      <button class="bag-btn bag-btn--mobile" id="bagBtnM" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="bagCountM">0</span></button>
     </div>
   </header>
 
-  <nav class="mnav" id="mnav" aria-label="Мобильное меню" hidden>
-    <a href="#catalog">Каталог</a>
-    <a href="#rooms">Интерьеры</a>
-    <a href="#collection">Коллекции</a>
-    <a href="#design">Дизайн-проект</a>
-    <a href="#business">Для бизнеса</a>
-    <a href="#showrooms">Шоурумы</a>
-    <a href="#delivery">Доставка и оплата</a>
-    <a href="tel:+78005553535" class="mnav__tel">8 800 555-35-35</a>
-  </nav>
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__nav">
+      <a href="#collections">Collections</a>
+      <a href="#studio">3D Studio</a>
+      <a href="#shop">Shop</a>
+      <a href="#materials">Materials</a>
+      <a href="#design">Design Services</a>
+      <a href="#galleries">Galleries</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="tel:+12125550194">+1 (212) 555-0194</a>
+      <span>concierge@storu.example</span>
+    </div>
+  </div>
 
-  <main id="main">
+  <main id="top">
     <!-- HERO -->
-    <section class="hero">
-      <div class="container hero__in">
-        <div class="hero__text">
-          <p class="eyebrow reveal">Собственное производство с 2009 года</p>
-          <h1 class="hero__title reveal">Мебель,<br>с которой дом <em>становится&nbsp;вашим</em></h1>
-          <p class="hero__lead reveal">Диваны, столы и свет из натуральных материалов. Делаем на своей фабрике под Калугой, привозим за 14 дней и собираем бесплатно.</p>
-          <div class="hero__cta reveal">
-            <a href="#catalog" class="btn btn--primary">Смотреть каталог <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="#design" class="btn btn--ghost">Бесплатный дизайн-проект</a>
+    <section class="hero" id="hero">
+      <div class="hero__media"><img src="assets/img/hero.jpg" alt="Dark minimalist living room with a red lounge chair and brass floor lamp" id="heroImg"></div>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="kicker split-in">Autumn / Winter 2026 Collection</p>
+        <h1 class="hero__title">
+          <span class="line"><span>The Art of</span></span>
+          <span class="line"><span><em>Quiet</em> Luxury</span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__lead split-in">Furniture hand-finished in Italy from velvet, full-grain leather and solid walnut. Made to order, built to be inherited.</p>
+          <div class="hero__cta split-in">
+            <a href="#collections" class="btn btn--gold magnetic"><span>Explore Collections</span></a>
+            <a href="#design" class="btn btn--line magnetic"><span>Book a Private Appointment</span></a>
           </div>
         </div>
-        <div class="hero__scene reveal" id="heroScene">
-          <div class="scene" id="scene"></div>
-          <button class="hotspot" style="left:47%;top:58%" data-product="nord" aria-label="Диван Норд"><span></span></button>
-          <button class="hotspot" style="left:16%;top:34%" data-product="lumen" aria-label="Торшер Лумен"><span></span></button>
-          <button class="hotspot" style="left:45%;top:85%" data-product="orbita" aria-label="Столик Орбита"><span></span></button>
-          <p class="scene__caption">Нажмите на точку, чтобы увидеть товар</p>
-        </div>
       </div>
-      <div class="container">
-        <ul class="facts">
-          <li><b>17</b><span>лет на рынке</span></li>
-          <li><b>48</b><span>шоурумов в 12 городах</span></li>
-          <li><b>14 дней</b><span>средний срок производства</span></li>
-          <li><b>5 лет</b><span>гарантия на каркас</span></li>
-        </ul>
+      <a href="#intro" class="scroll-cue" aria-label="Scroll down"><span></span>Scroll</a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Italian Velvet</span><i>✦</i><span>Full-Grain Leather</span><i>✦</i><span>Solid American Walnut</span><i>✦</i><span>Hand-Finished in Brianza</span><i>✦</i><span>White-Glove Delivery</span><i>✦</i><span>25-Year Frame Warranty</span><i>✦</i>
+        <span>Italian Velvet</span><i>✦</i><span>Full-Grain Leather</span><i>✦</i><span>Solid American Walnut</span><i>✦</i><span>Hand-Finished in Brianza</span><i>✦</i><span>White-Glove Delivery</span><i>✦</i><span>25-Year Frame Warranty</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="intro" id="intro">
+      <div class="wrap intro__grid">
+        <div class="intro__text">
+          <p class="kicker kicker--dark">The Maison</p>
+          <p class="statement" id="statement">For three decades our ateliers have made furniture the slow way: kiln-dried hardwood frames, eight-way hand-tied springs and fabrics woven on looms in Como. Every piece is signed by the craftsman who finished it.</p>
+          <a href="#design" class="link-arrow">Our craftsmanship <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+        <figure class="intro__img intro__img--a reveal-img"><div class="parallax"><img src="assets/img/intro-tall.jpg" alt="Dark panelled room with a sculptural lounge chair" loading="lazy"></div></figure>
+        <figure class="intro__img intro__img--b reveal-img"><div class="parallax"><img src="assets/img/chesterfield-hero.jpg" alt="Oxblood leather Chesterfield sofa on a dark stage" loading="lazy"></div></figure>
+      </div>
+      <div class="wrap stats">
+        <div><b data-count="32">0</b><span>Years of craft</span></div>
+        <div><b data-count="140">0</b><span>Artisans in our ateliers</span></div>
+        <div><b data-count="4">0</b><span>Flagship galleries</span></div>
+        <div><b data-count="25">0</b><span>Year frame warranty</span></div>
       </div>
     </section>
 
-    <!-- CATEGORIES -->
-    <section class="section" id="rooms">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="h2">Начните с комнаты</h2>
-          <p class="section__sub">Подборки, собранные нашими дизайнерами: предметы сочетаются по цвету, размеру и настроению.</p>
+    <!-- COLLECTIONS: horizontal scroll -->
+    <section class="hscroll" id="collections">
+      <div class="hscroll__sticky">
+        <div class="hscroll__head wrap">
+          <p class="kicker">Collections</p>
+          <h2 class="h2">Rooms, composed<br><em>by our designers</em></h2>
         </div>
-        <div class="rooms" id="roomsGrid"></div>
+        <div class="hscroll__track" id="hTrack">
+          <a href="#shop" class="room" data-filter="living" data-cursor="Explore">
+            <div class="room__img"><img src="assets/img/sofa6.jpg" alt="Black modular sofa in a white gallery-like living room" loading="lazy"></div>
+            <div class="room__cap"><h3>The Living Room</h3><span>Sofas, lounge chairs, coffee tables</span></div>
+          </a>
+          <a href="#shop" class="room" data-filter="bedroom" data-cursor="Explore">
+            <div class="room__img"><img src="assets/img/bed2.jpg" alt="Dark bedroom with a low upholstered bed facing a rock wall" loading="lazy"></div>
+            <div class="room__cap"><h3>The Bedroom</h3><span>Beds, nightstands, benches</span></div>
+          </a>
+          <a href="#shop" class="room" data-filter="dining" data-cursor="Explore">
+            <div class="room__img"><img src="assets/img/dtable2.jpg" alt="Dining room with a black sculptural table and amber pendant lights" loading="lazy"></div>
+            <div class="room__cap"><h3>The Dining Room</h3><span>Tables, chairs, pendants</span></div>
+          </a>
+          <a href="#shop" class="room" data-filter="living" data-cursor="Explore">
+            <div class="room__img"><img src="assets/img/chair5.jpg" alt="Wood-panelled study with a black leather chaise longue" loading="lazy"></div>
+            <div class="room__cap"><h3>The Study</h3><span>Chaises, desks, reading lamps</span></div>
+          </a>
+          <a href="#shop" class="room" data-filter="storage" data-cursor="Explore">
+            <div class="room__img"><img src="assets/img/sideboard5.jpg" alt="Illuminated glass sideboard against a charcoal wall" loading="lazy"></div>
+            <div class="room__cap"><h3>The Gallery Wall</h3><span>Sideboards, credenzas, cabinets</span></div>
+          </a>
+          <div class="room room--end">
+            <p>Can’t find the right piece?</p>
+            <a href="#design" class="btn btn--gold magnetic"><span>Commission a bespoke design</span></a>
+          </div>
+        </div>
+        <div class="hscroll__progress wrap"><i id="hProgress"></i></div>
       </div>
     </section>
 
-    <!-- CATALOG -->
-    <section class="section section--tint" id="catalog">
-      <div class="container">
-        <div class="section__head section__head--row">
+    <!-- 3D STUDIO -->
+    <section class="studio" id="studio">
+      <div class="wrap studio__grid">
+        <div class="studio__info">
+          <p class="kicker">3D Studio</p>
+          <h2 class="h2">Velluto Sofa<br><em>in your hands</em></h2>
+          <p class="studio__lead">Spin it with your finger or mouse, pinch to zoom, and switch the velvet live. This is the exact geometry and fabric our atelier works from.</p>
+          <p class="studio__label">Velvet: <b id="variantName">Champagne</b></p>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Velvet colour">
+            <button role="radio" aria-checked="true" data-variant="Champagne" style="--c:#CDB79A" aria-label="Champagne"></button>
+            <button role="radio" aria-checked="false" data-variant="Navy" style="--c:#28324A" aria-label="Navy"></button>
+            <button role="radio" aria-checked="false" data-variant="Gray" style="--c:#8C8C8A" aria-label="Gray"></button>
+            <button role="radio" aria-checked="false" data-variant="Black" style="--c:#1C1C1C" aria-label="Black"></button>
+            <button role="radio" aria-checked="false" data-variant="Pale Pink" style="--c:#D9B3AA" aria-label="Pale Pink"></button>
+          </div>
+          <dl class="specs">
+            <div><dt>Dimensions</dt><dd>218 × 92 × 84 cm</dd></div>
+            <div><dt>Frame</dt><dd>Kiln-dried beech</dd></div>
+            <div><dt>Legs</dt><dd>Brushed brass</dd></div>
+            <div><dt>Lead time</dt><dd>8–10 weeks</dd></div>
+          </dl>
+          <div class="studio__buy">
+            <span class="studio__price">$9,850</span>
+            <button class="btn btn--gold magnetic" id="studioAdd"><span>Add to Bag</span></button>
+          </div>
+        </div>
+        <div class="studio__stage" id="stage" data-cursor="Drag">
+          <canvas id="sofaCanvas" aria-label="Interactive 3D model of the Velluto velvet sofa. Drag to rotate."></canvas>
+          <div class="stage__loading" id="stageLoading"><span>Loading 3D model</span><i id="stageBar"></i></div>
+          <div class="stage__hint" id="stageHint"><svg viewBox="0 0 48 48"><path d="M24 30c-6 0-11-2.7-11-6s5-6 11-6 11 2.7 11 6"/><path d="M31 21l4 3-4 3" /><path d="M20 34v-9a2 2 0 0 1 4 0v5m0-3a2 2 0 0 1 4 0v3m0-2a2 2 0 0 1 4 0v4c0 4-3 7-7 7h-2c-3 0-5-2-6-4l-2-4a2 2 0 0 1 3-2l2 2" /></svg>Drag to rotate · Pinch to zoom</div>
+          <div class="stage__tools">
+            <button id="autoBtn" aria-pressed="true">Auto-rotate</button>
+            <button id="resetBtn">Reset view</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop" id="shop">
+      <div class="wrap">
+        <div class="shop__head">
           <div>
-            <h2 class="h2">Каталог</h2>
-            <p class="section__sub"><span id="catalogCount">0</span> предметов в наличии и под заказ</p>
+            <p class="kicker kicker--dark">The Collection</p>
+            <h2 class="h2">Signature pieces</h2>
           </div>
-          <label class="sort">
-            <span>Сортировка</span>
-            <select id="sort">
-              <option value="pop">Популярные</option>
-              <option value="asc">Сначала дешевле</option>
-              <option value="desc">Сначала дороже</option>
-              <option value="new">Новинки</option>
-            </select>
-          </label>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Filter by room">
+            <button role="tab" aria-selected="true" data-cat="all">All</button>
+            <button role="tab" aria-selected="false" data-cat="living">Living</button>
+            <button role="tab" aria-selected="false" data-cat="dining">Dining</button>
+            <button role="tab" aria-selected="false" data-cat="bedroom">Bedroom</button>
+            <button role="tab" aria-selected="false" data-cat="storage">Storage</button>
+          </div>
         </div>
-        <div class="chips" id="chips" role="tablist" aria-label="Категории"></div>
-        <div class="grid" id="grid" aria-live="polite"></div>
-        <div class="grid__more"><button class="btn btn--ghost" id="moreBtn">Показать ещё</button></div>
+        <div class="products" id="products"></div>
       </div>
     </section>
 
-    <!-- COLLECTION -->
-    <section class="collection" id="collection">
-      <div class="container collection__in">
-        <div class="collection__text">
-          <p class="eyebrow eyebrow--light">Коллекция осень–зима 2026</p>
-          <h2 class="collection__title">Терра</h2>
-          <p class="collection__lead">Тёплые глиняные оттенки, мягкое букле и массив дуба с открытыми порами. Восемь предметов, которые собираются в спокойную гостиную без лишних решений.</p>
-          <ul class="collection__list">
-            <li><span>Букле</span>итальянская ткань Vitale, 60 000 циклов Мартиндейла</li>
-            <li><span>Дуб</span>массив, покрытие маслом-воском без запаха</li>
-            <li><span>Пена</span>HR-пенополиуретан, не продавливается годами</li>
-          </ul>
-          <a href="#catalog" class="btn btn--light" data-filter="sofas">Смотреть коллекцию <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <!-- QUOTE / SPLIT -->
+    <section class="split">
+      <figure class="split__img reveal-img"><div class="parallax"><img src="assets/img/leather.jpg" alt="Black leather sofa detail beside a tall window" loading="lazy"></div></figure>
+      <div class="split__text">
+        <p class="kicker">Atelier Note</p>
+        <blockquote class="quote">“A sofa should be tailored like a suit. The difference is that you will keep it for forty years.”</blockquote>
+        <p class="split__by">Head of Upholstery, Brianza atelier</p>
+      </div>
+    </section>
+
+    <!-- MATERIALS -->
+    <section class="materials" id="materials">
+      <div class="wrap">
+        <div class="materials__head">
+          <p class="kicker">Materials</p>
+          <h2 class="h2">Sourced, not bought</h2>
+          <p class="materials__lead">We visit every tannery, mill and sawmill we work with. Order up to eight complimentary swatches, delivered in a linen box within three days.</p>
         </div>
-        <div class="collection__art" id="collectionArt"></div>
+        <div class="mat-grid">
+          <article class="mat reveal-up"><img src="assets/img/velvet.jpg" alt="Emerald velvet fabric folds" loading="lazy"><div class="mat__cap"><h3>Como Velvet</h3><p>Cotton-viscose pile, 80,000 Martindale rubs.</p></div></article>
+          <article class="mat reveal-up"><img src="assets/img/boucle.jpg" alt="Close-up of a cognac upholstered cushion" loading="lazy"><div class="mat__cap"><h3>Cognac Weave</h3><p>Wool blend, woven in Biella.</p></div></article>
+          <article class="mat reveal-up"><img src="assets/img/walnut.jpg" alt="Walnut wood grain" loading="lazy"><div class="mat__cap"><h3>Solid Walnut</h3><p>FSC-certified, oiled by hand three times.</p></div></article>
+          <article class="mat reveal-up"><img src="assets/img/chair2.jpg" alt="Brown leather armchair beside a floor lamp" loading="lazy"><div class="mat__cap"><h3>Aniline Leather</h3><p>Full-grain, vegetable-tanned in Tuscany.</p></div></article>
+        </div>
+        <div class="center"><button class="btn btn--line magnetic" id="swatchBtn"><span>Request free swatches</span></button></div>
       </div>
     </section>
 
     <!-- DESIGN SERVICE -->
-    <section class="section" id="design">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="h2">Как мы работаем</h2>
-          <p class="section__sub">От первого эскиза до собранного дивана — с одним персональным менеджером.</p>
-        </div>
-        <ol class="steps">
-          <li class="step">
-            <span class="step__n">01</span>
-            <h3>Консультация</h3>
-            <p>Приезжайте в шоурум или созвонитесь по видео. Посмотрим ткани, обсудим размеры и бюджет.</p>
-          </li>
-          <li class="step">
-            <span class="step__n">02</span>
-            <h3>Дизайн-проект</h3>
-            <p>Дизайнер соберёт 3D-планировку комнаты с нашей мебелью. Бесплатно при заказе от 150 000 ₽.</p>
-          </li>
-          <li class="step">
-            <span class="step__n">03</span>
-            <h3>Производство</h3>
-            <p>Изготовим на фабрике за 7–21 день. Фото и видео готового изделия пришлём до отгрузки.</p>
-          </li>
-          <li class="step">
-            <span class="step__n">04</span>
-            <h3>Доставка и сборка</h3>
-            <p>Привезём в удобный двухчасовой интервал, поднимем на этаж, соберём и заберём упаковку.</p>
-          </li>
-        </ol>
-        <div class="consult">
-          <div class="consult__text">
-            <h3 class="h3">Запишитесь на бесплатную консультацию дизайнера</h3>
-            <p>Перезвоним в течение 15 минут в рабочее время и подберём удобный день.</p>
-          </div>
-          <form class="consult__form" data-form="consult" novalidate>
-            <label class="field"><span>Имя</span><input name="name" required autocomplete="name" placeholder="Анна"></label>
-            <label class="field"><span>Телефон</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
-            <button class="btn btn--primary" type="submit">Записаться</button>
-            <p class="form__note">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки данных</a>.</p>
+    <section class="design" id="design">
+      <div class="wrap design__grid">
+        <figure class="design__img reveal-img"><div class="parallax"><img src="assets/img/shell.jpg" alt="Sculptural shell chair in a softly lit room" loading="lazy"></div></figure>
+        <div class="design__text">
+          <p class="kicker kicker--dark">Complimentary Interior Design</p>
+          <h2 class="h2">A designer of your own, <em>for every room</em></h2>
+          <ol class="design__steps">
+            <li><b>Consultation</b><span>In our gallery, at your home, or by video, about 90 minutes.</span></li>
+            <li><b>Concept &amp; 3D renders</b><span>Floor plan, mood board and photoreal renders within ten days.</span></li>
+            <li><b>Atelier production</b><span>Your pieces are made to order and inspected twice.</span></li>
+            <li><b>White-glove installation</b><span>Delivered, placed and styled by our own team.</span></li>
+          </ol>
+          <form class="form" id="apptForm" novalidate>
+            <div class="form__row">
+              <label><span>Name</span><input id="fName" name="name" required autocomplete="name" placeholder="Alexandra Reed"></label>
+              <label><span>Email</span><input id="fEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+            </div>
+            <label><span>Preferred gallery</span>
+              <select id="fGallery" name="gallery"><option>New York — Madison Avenue</option><option>London — Mayfair</option><option>Milan — Brera</option><option>Dubai — DIFC</option><option>Virtual appointment</option></select>
+            </label>
+            <button type="submit" class="btn btn--dark magnetic"><span>Book an appointment</span></button>
+            <p class="form__msg" id="formMsg" role="status"></p>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- MATERIALS -->
-    <section class="section section--tint">
-      <div class="container materials">
-        <div class="materials__head">
-          <h2 class="h2">Материалы, которые видно и&nbsp;чувствуется</h2>
-          <p class="section__sub">Закажите бесплатный набор образцов тканей и дерева — привезём курьером за 2 дня.</p>
-          <button class="btn btn--ghost" data-open="samples">Заказать образцы</button>
+    <!-- GALLERIES -->
+    <section class="galleries" id="galleries">
+      <div class="wrap">
+        <div class="galleries__head">
+          <p class="kicker">Galleries</p>
+          <h2 class="h2">Visit us in person</h2>
         </div>
-        <ul class="swatches">
-          <li><span class="sw sw--boucle"></span><b>Букле</b><small>Мягкая петельная фактура</small></li>
-          <li><span class="sw sw--velour"></span><b>Велюр</b><small>Устойчив к когтям животных</small></li>
-          <li><span class="sw sw--linen"></span><b>Лён</b><small>Дышит, не электризуется</small></li>
-          <li><span class="sw sw--oak"></span><b>Дуб</b><small>Массив класса «А»</small></li>
-          <li><span class="sw sw--walnut"></span><b>Орех</b><small>Глубокий тёплый тон</small></li>
-          <li><span class="sw sw--travertine"></span><b>Травертин</b><small>Натуральный камень</small></li>
+        <ul class="glist" id="glist">
+          <li data-img="assets/img/bed1.jpg"><span class="glist__city">New York</span><span class="glist__addr">745 Madison Avenue</span><span class="glist__hrs">Mon–Sat 10–7</span><span class="glist__arrow">→</span></li>
+          <li data-img="assets/img/ctable3.jpg"><span class="glist__city">London</span><span class="glist__addr">28 Mount Street, Mayfair</span><span class="glist__hrs">Mon–Sat 10–6</span><span class="glist__arrow">→</span></li>
+          <li data-img="assets/img/dtable4.jpg"><span class="glist__city">Milan</span><span class="glist__addr">Via Solferino 12, Brera</span><span class="glist__hrs">Tue–Sun 10–7</span><span class="glist__arrow">→</span></li>
+          <li data-img="assets/img/sofa8.jpg"><span class="glist__city">Dubai</span><span class="glist__addr">Gate Village 4, DIFC</span><span class="glist__hrs">Daily 10–10</span><span class="glist__arrow">→</span></li>
         </ul>
       </div>
+      <div class="gfloat" id="gfloat" aria-hidden="true"><img alt="" id="gfloatImg"></div>
     </section>
 
-    <!-- BUSINESS -->
-    <section class="section" id="business">
-      <div class="container business">
-        <div class="business__text">
-          <p class="eyebrow">STORU Business</p>
-          <h2 class="h2">Комплектуем отели, рестораны и офисы под ключ</h2>
-          <p class="section__sub">Собственный отдел проектов, коммерческие ткани, сертификаты пожарной безопасности и отсрочка платежа для юридических лиц.</p>
-          <ul class="business__grid">
-            <li><b>HoReCa</b><span>Отели, рестораны, кофейни. Износостойкие ткани и усиленные каркасы.</span></li>
-            <li><b>Офисы</b><span>Рабочие места, переговорные, лаунж-зоны. Планировка и смета за 3 дня.</span></li>
-            <li><b>Девелоперы</b><span>Меблировка шоурумов, апартаментов и мест общего пользования.</span></li>
-            <li><b>Дизайнерам</b><span>Персональная скидка до 20%, образцы и закрытый прайс.</span></li>
-          </ul>
-        </div>
-        <form class="business__form card" data-form="b2b" novalidate>
-          <h3 class="h3">Запросить коммерческое предложение</h3>
-          <label class="field"><span>Компания</span><input name="company" required placeholder="ООО «Пример»"></label>
-          <label class="field"><span>Тип объекта</span>
-            <select name="type">
-              <option>Отель</option><option>Ресторан / кафе</option><option>Офис</option><option>Жилой комплекс</option><option>Другое</option>
-            </select>
-          </label>
-          <div class="field-row">
-            <label class="field"><span>Площадь, м²</span><input name="area" inputmode="numeric" placeholder="350"></label>
-            <label class="field"><span>Телефон</span><input name="phone" type="tel" required placeholder="+7"></label>
-          </div>
-          <label class="field"><span>E-mail</span><input name="email" type="email" required placeholder="name@company.ru"></label>
-          <button class="btn btn--primary btn--full" type="submit">Отправить запрос</button>
-          <p class="form__note">Ответим в течение одного рабочего дня.</p>
+    <!-- TRADE + NEWSLETTER -->
+    <section class="closing">
+      <div class="closing__bg"><img src="assets/img/bath.jpg" alt="" loading="lazy"></div>
+      <div class="wrap closing__in">
+        <h2 class="closing__title">Join the <em>Maison</em></h2>
+        <p>Private previews of new collections, atelier stories and invitations to gallery evenings. Four letters a year, never more.</p>
+        <form class="news" id="newsForm" novalidate>
+          <input type="email" id="newsEmail" required placeholder="Your email address" aria-label="Email address">
+          <button class="btn btn--gold" type="submit"><span>Subscribe</span></button>
         </form>
-      </div>
-    </section>
-
-    <!-- SHOWROOMS -->
-    <section class="section section--tint" id="showrooms">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="h2">Шоурумы</h2>
-          <p class="section__sub">Посидите на каждом диване до покупки. Парковка, детская зона и кофе — бесплатно.</p>
-        </div>
-        <div class="showrooms">
-          <div class="cities" id="cities" role="tablist" aria-label="Города"></div>
-          <ul class="stores" id="stores"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ / DELIVERY -->
-    <section class="section" id="delivery">
-      <div class="container faq">
-        <div>
-          <h2 class="h2">Доставка, оплата и гарантия</h2>
-          <p class="section__sub">Не нашли ответ? Напишите нам в чат или позвоните <a href="tel:+78005553535">8 800 555-35-35</a> — звонок бесплатный.</p>
-        </div>
-        <div class="faq__list">
-          <details open>
-            <summary>Сколько стоит доставка?</summary>
-            <p>По Москве и Санкт-Петербургу — бесплатно при заказе от 50 000 ₽, иначе 1 990 ₽. В другие города доставляем транспортной компанией, стоимость рассчитает менеджер при оформлении.</p>
-          </details>
-          <details>
-            <summary>Можно ли оплатить частями?</summary>
-            <p>Да, доступна рассрочка 0% на 6 или 12 месяцев без первого взноса. Также принимаем карты, СБП и безналичный расчёт для юрлиц.</p>
-          </details>
-          <details>
-            <summary>Что если диван не подойдёт?</summary>
-            <p>Мебель из наличия можно вернуть в течение 14 дней. Изделия под заказ возврату не подлежат, но мы бесплатно привезём образцы тканей, чтобы вы не ошиблись с цветом.</p>
-          </details>
-          <details>
-            <summary>Какая гарантия?</summary>
-            <p>5 лет на каркас и механизмы, 2 года на обивку и наполнители. Гарантийный мастер приезжает в течение 3 рабочих дней.</p>
-          </details>
-          <details>
-            <summary>Можно изменить размер или ткань?</summary>
-            <p>Большинство моделей мы делаем под заказ: можно выбрать любую ткань из 300+ вариантов и изменить длину с шагом 10 см.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER -->
-    <section class="news">
-      <div class="container news__in">
-        <h2 class="news__title">−10% на первый заказ<br><em>и ранний доступ к распродажам</em></h2>
-        <form class="news__form" data-form="news" novalidate>
-          <input type="email" name="email" required placeholder="Ваш e-mail" aria-label="E-mail">
-          <button class="btn btn--accent" type="submit">Подписаться</button>
-        </form>
+        <p class="form__msg form__msg--light" id="newsMsg" role="status"></p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="#" class="logo logo--light">STORU<span>мебель</span></a>
-          <p>Мебель собственного производства для дома и бизнеса.</p>
-          <a href="tel:+78005553535" class="footer__tel">8 800 555-35-35</a>
-          <p class="footer__muted">Ежедневно с 9:00 до 21:00</p>
+          <a href="#top" class="logo logo--foot">STORU<small>Maison · Est. 1994</small></a>
+          <p>Concierge: <a href="tel:+12125550194">+1 (212) 555-0194</a><br>concierge@storu.example</p>
         </div>
-        <div class="footer__col">
-          <h4>Каталог</h4>
-          <a href="#catalog" data-filter="sofas">Диваны</a><a href="#catalog" data-filter="chairs">Кресла и стулья</a><a href="#catalog" data-filter="tables">Столы</a><a href="#catalog" data-filter="beds">Спальня</a><a href="#catalog" data-filter="light">Свет</a>
-        </div>
-        <div class="footer__col">
-          <h4>Покупателям</h4>
-          <a href="#delivery">Доставка и оплата</a><a href="#delivery">Гарантия</a><a href="#design">Дизайн-проект</a><a href="#showrooms">Шоурумы</a>
-        </div>
-        <div class="footer__col">
-          <h4>Компания</h4>
-          <a href="#business">Для бизнеса</a><a href="#">О фабрике</a><a href="#">Вакансии</a><a href="#">Пресс-центр</a>
-        </div>
+        <div class="footer__col"><h4>Shop</h4><a href="#shop" data-filter="living">Living</a><a href="#shop" data-filter="dining">Dining</a><a href="#shop" data-filter="bedroom">Bedroom</a><a href="#shop" data-filter="storage">Storage</a></div>
+        <div class="footer__col"><h4>Services</h4><a href="#design">Interior Design</a><a href="#materials">Swatches</a><a href="#galleries">Galleries</a><a href="#design">Trade Program</a></div>
+        <div class="footer__col"><h4>Maison</h4><a href="#intro">Our Story</a><a href="#intro">Craftsmanship</a><a href="#galleries">Careers</a><a href="#galleries">Press</a></div>
       </div>
+      <p class="footer__giant" aria-hidden="true">STORU</p>
       <div class="footer__bottom">
-        <p>© 2026 STORU. Демонстрационный проект для портфолио — бренд, товары и цены вымышлены.</p>
-        <div class="footer__social">
-          <a href="#" aria-label="Telegram">Telegram</a><a href="#" aria-label="ВКонтакте">ВКонтакте</a><a href="#" aria-label="YouTube">YouTube</a>
-        </div>
+        <p>© 2026 STORU Maison. Portfolio concept: the brand, products, prices and addresses are fictional.</p>
+        <p>3D model “Glam Velvet Sofa” by Wayfair, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, via Khronos glTF Sample Assets.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Overlays -->
-  <div class="overlay" id="overlay" hidden></div>
-
-  <aside class="drawer" id="cart" aria-label="Корзина" aria-hidden="true">
-    <div class="drawer__head">
-      <h3 class="h3">Корзина</h3>
-      <button class="icon-btn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="drawer__ship" id="ship"></div>
-    <ul class="drawer__list" id="cartList"></ul>
-    <div class="drawer__foot" id="cartFoot"></div>
+  <!-- Bag drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer__head"><h3>Your Bag</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <ul class="drawer__list" id="bagList"></ul>
+    <div class="drawer__foot" id="bagFoot"></div>
   </aside>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
-    <div class="modal__box">
-      <button class="icon-btn modal__close" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="modal__art" id="mArt"></div>
-      <div class="modal__info">
-        <p class="eyebrow" id="mType"></p>
-        <h3 class="modal__title" id="mTitle"></h3>
-        <p class="modal__rating" id="mRating"></p>
-        <p class="modal__price" id="mPrice"></p>
-        <p class="modal__label">Цвет: <b id="mColor"></b></p>
-        <div class="modal__colors" id="mColors"></div>
-        <dl class="modal__specs" id="mSpecs"></dl>
-        <div class="modal__actions">
-          <button class="btn btn--primary" id="mAdd">В корзину</button>
-          <button class="icon-btn icon-btn--outline" id="mFav" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
-        </div>
-        <p class="modal__note">Рассрочка от <b id="mInstall"></b> в месяц · Бесплатная сборка</p>
+  <!-- Quick view -->
+  <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="qv__box">
+      <button class="x qv__x" data-close aria-label="Close">×</button>
+      <div class="qv__img"><img id="qvImg" alt=""></div>
+      <div class="qv__info">
+        <p class="kicker kicker--dark" id="qvCat"></p>
+        <h3 id="qvTitle"></h3>
+        <p class="qv__price" id="qvPrice"></p>
+        <p class="qv__desc" id="qvDesc"></p>
+        <dl class="specs specs--dark" id="qvSpecs"></dl>
+        <button class="btn btn--dark" id="qvAdd"><span>Add to Bag</span></button>
+        <p class="qv__note">Complimentary white-glove delivery · Made to order</p>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/art.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/vendor/three.min.js"></script>
+  <script src="assets/js/vendor/GLTFLoader.js"></script>
+  <script src="assets/js/vendor/OrbitControls.js"></script>
+  <script src="assets/js/vendor/RoomEnvironment.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
